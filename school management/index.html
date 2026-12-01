@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduManage Student Management System">
+
+    <title>EduManage | Student Management System</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/main.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="js/core/app.js"></script>
+    <script type="module" src="js/core/auth.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-header">
+
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>EduManage</span>
+            </div>
+
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <div class="nav-group">
+
+                <p class="nav-heading">MAIN</p>
+
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">PEOPLE</p>
+
+                <a href="#students" class="nav-link" data-page="students">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span>Students</span>
+                </a>
+
+                <a href="#teachers" class="nav-link" data-page="teachers">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                    <span>Teachers</span>
+                </a>
+
+                <a href="#users" class="nav-link" data-page="users">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Users & Roles</span>
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">ACADEMIC</p>
+
+                <a href="#departments" class="nav-link" data-page="departments">
+                    <i class="fa-solid fa-building"></i>
+                    <span>Departments</span>
+                </a>
+
+                <a href="#courses" class="nav-link" data-page="courses">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Courses</span>
+                </a>
+
+                <a href="#classes" class="nav-link" data-page="classes">
+                    <i class="fa-solid fa-school"></i>
+                    <span>Classes & Sections</span>
+                </a>
+
+                <a href="#subjects" class="nav-link" data-page="subjects">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Subjects</span>
+                </a>
+
+                <a href="#enrollments" class="nav-link" data-page="enrollments">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Enrollments</span>
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">OPERATIONS</p>
+
+                <a href="#attendance" class="nav-link" data-page="attendance">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </a>
+
+                <a href="#examinations" class="nav-link" data-page="examinations">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Examinations</span>
+                </a>
+
+                <a href="#grades" class="nav-link" data-page="grades">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Grades</span>
+                </a>
+
+                <a href="#payments" class="nav-link" data-page="payments">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    <span>Fees & Payments</span>
+                </a>
+
+                <a href="#timetable" class="nav-link" data-page="timetable">
+                    <i class="fa-solid fa-clock"></i>
+                    <span>Timetable</span>
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">COMMUNICATION</p>
+
+                <a href="#announcements" class="nav-link" data-page="announcements">
+                    <i class="fa-solid fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+
+                <a href="#notifications" class="nav-link" data-page="notifications">
+                    <i class="fa-solid fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+
+            </div>
+
+            <div class="nav-group">
+
+                <p class="nav-heading">ADMINISTRATION</p>
+
+                <a href="#reports" class="nav-link" data-page="reports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Reports & Analytics</span>
+                </a>
+
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </div>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+
+        <div class="sidebar-footer">
+
+            <img src="images/default-avatar.png"
+                alt="Administrator profile"
+                class="sidebar-avatar">
+
+            <div class="sidebar-user-info">
+
+                <strong id="sidebarUserName" data-user-name>
+                    Administrator
+                </strong>
+
+                <span id="sidebarUserRole" data-user-role>
+                    Admin
+                </span>
+
+            </div>
+
+            <button id="logoutButton"
+                class="logout-button"
+                title="Logout"
+                aria-label="Logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Open navigation menu">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <div>
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="global-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                        id="globalSearch"
+                        placeholder="Search anything...">
+
+                </div>
+
+                <button id="themeToggle"
+                    class="icon-button"
+                    title="Change theme"
+                    aria-label="Change theme">
+
+                    <i class="fa-solid fa-moon"></i>
+
+                </button>
+
+                <button id="notificationButton"
+                    class="icon-button"
+                    title="Notifications"
+                    aria-label="Notifications">
+
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-dot"></span>
+
+                </button>
+
+                <div class="topbar-profile">
+
+                    <button id="profileButton" class="profile-button">
+
+                        <img src="images/default-avatar.png"
+                            alt="User profile">
+
+                        <span id="topbarUserName" data-user-name>
+                            Administrator
+                        </span>
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <div id="profileDropdown" class="profile-dropdown">
+
+                        <a href="#profile" data-page="profile">
+                            <i class="fa-solid fa-user"></i>
+                            My Profile
+                        </a>
+
+                        <a href="#settings" data-page="settings">
+                            <i class="fa-solid fa-gear"></i>
+                            Settings
+                        </a>
+
+                        <button id="dropdownLogoutButton">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            Logout
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section class="dashboard-content" id="dashboard">
+
+            <div class="welcome-section">
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Monitor your institution's activities and performance.</p>
+                </div>
+
+                <button class="primary-button" id="addStudentButton">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Student
+                </button>
+
+            </div>
+
+            <!-- Statistics Cards -->
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Total Students</p>
+                        <h2 id="totalStudents">0</h2>
+                        <span>Registered students</span>
+                    </div>
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Total Teachers</p>
+                        <h2 id="totalTeachers">0</h2>
+                        <span>Registered teachers</span>
+                    </div>
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Total Courses</p>
+                        <h2 id="totalCourses">0</h2>
+                        <span>Available courses</span>
+                    </div>
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Departments</p>
+                        <h2 id="totalDepartments">0</h2>
+                        <span>Academic departments</span>
+                    </div>
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Secondary Statistics -->
+
+            <div class="secondary-statistics">
+
+                <div class="secondary-stat-card">
+                    <span>Active Students</span>
+                    <strong id="activeStudents">0</strong>
+                </div>
+
+                <div class="secondary-stat-card">
+                    <span>Inactive Students</span>
+                    <strong id="inactiveStudents">0</strong>
+                </div>
+
+                <div class="secondary-stat-card">
+                    <span>Attendance Rate</span>
+                    <strong id="attendanceRate">0%</strong>
+                </div>
+
+            </div>
+
+            <!-- Charts -->
+
+            <div class="charts-grid">
+
+                <div class="content-card chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Student Enrollment</h3>
+                            <p>Student registration overview</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="enrollmentChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="content-card chart-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Attendance Overview</h3>
+                            <p>Student attendance statistics</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="attendanceChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Recent Students -->
+
+            <div class="content-card recent-students-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>Recently Registered Students</h3>
+                        <p>Latest student registrations</p>
+                    </div>
+
+                    <a href="#students"
+                        data-page="students"
+                        class="view-all-link">
+
+                        View All
+
+                    </a>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Student ID</th>
+                                <th>Department</th>
+                                <th>Program</th>
+                                <th>Status</th>
+                                <th>Enrollment Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentStudentsTable"></tbody>
+
+                    </table>
+
+                    <div id="recentStudentsEmpty" class="empty-state">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <p>No students registered yet.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Quick Actions and Activity -->
+
+            <div class="bottom-grid">
+
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Quick Actions</h3>
+                            <p>Frequently used activities</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button id="quickAddStudent" class="quick-action">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>Add Student</span>
+                        </button>
+
+                        <button id="quickAttendance" class="quick-action">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Take Attendance</span>
+                        </button>
+
+                        <button id="quickReport" class="quick-action">
+                            <i class="fa-solid fa-file-export"></i>
+                            <span>Generate Report</span>
+                        </button>
+
+                        <button id="quickAnnouncement" class="quick-action">
+                            <i class="fa-solid fa-bullhorn"></i>
+                            <span>Announcement</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <div>
+                            <h3>Recent Activity</h3>
+                            <p>Latest system activities</p>
+                        </div>
+                    </div>
+
+                    <div id="activityList" class="activity-list"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             STUDENTS MANAGEMENT PAGE
+        ========================================== -->
+
+        <section id="studentsPage" class="page-content" hidden>
+
+            <div class="page-header">
+
+                <div>
+                    <h2>Student Management</h2>
+                    <p>Manage all registered students.</p>
+                </div>
+
+                <button type="button"
+                    class="primary-button"
+                    id="studentsAddButton">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Student
+
+                </button>
+
+            </div>
+
+            <!-- Student Statistics -->
+
+            <div class="statistics-grid">
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Total Students</p>
+                        <h2 id="studentsTotalCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Active Students</p>
+                        <h2 id="studentsActiveCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-info">
+                        <p>Inactive Students</p>
+                        <h2 id="studentsInactiveCount">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- All Students Table -->
+
+            <div class="content-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h3>All Students</h3>
+                        <p>View and manage student records.</p>
+                    </div>
+
+                    <button type="button"
+                        class="secondary-button"
+                        id="exportStudentsButton">
+
+                        <i class="fa-solid fa-file-csv"></i>
+                        Export CSV
+
+                    </button>
+
+                </div>
+
+                <!-- Search and Filters -->
+
+                <div class="table-controls">
+
+                    <input type="search"
+                        id="studentSearchInput"
+                        placeholder="Search by name, ID or email...">
+
+                    <select id="studentStatusFilter">
+                        <option value="All">All Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                        <option value="Graduated">Graduated</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+
+                    <select id="studentGenderFilter">
+                        <option value="All">All Genders</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+<!-- Student sorting -->
+<select id="studentSort">
+    <option value="newest">Newest Enrollment</option>
+    <option value="oldest">Oldest Enrollment</option>
+    <option value="name-asc">Name (A - Z)</option>
+    <option value="name-desc">Name (Z - A)</option>
+    <option value="id-asc">Student ID (Ascending)</option>
+    <option value="id-desc">Student ID (Descending)</option>
+</select>
+                </div>
+
+                <!-- Students Table -->
+
+                <div class="table-responsive">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Student ID</th>
+                                <th>Gender</th>
+                                <th>Department</th>
+                                <th>Program</th>
+                                <th>Status</th>
+                                <th>Enrollment Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsTableBody"></tbody>
+
+                    </table>
+
+                    <div id="studentsEmptyState"
+                        class="empty-state"
+                        hidden>
+
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <p>No students found.</p>
+
+                    </div>
+
+                </div>
+
+                <!-- Pagination -->
+
+                <div class="pagination" id="studentsPagination">
+
+                    <button type="button" id="studentsPreviousPage">
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Previous
+                    </button>
+
+                    <span id="studentsPageInfo">Page 1</span>
+
+                    <button type="button" id="studentsNextPage">
+                        Next
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENT MODAL ================= -->
+
+        <div class="modal-overlay" id="studentModal">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <div>
+                        <h2 id="studentModalTitle">Add New Student</h2>
+                        <p>Enter the student's information below.</p>
+                    </div>
+
+                    <button type="button"
+                        id="closeStudentModal"
+                        class="modal-close"
+                        aria-label="Close modal">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+                <form id="studentForm">
+
+                    <input type="hidden" id="studentRecordId">
+
+                    <div class="form-section">
+
+                        <h3>Personal Information</h3>
+
+                        <div class="form-grid">
+
+                           
+<div class="form-group student-photo-group">
+
+    <label for="studentPhoto">Student Photo</label>
+
+    <div class="student-photo-preview">
+        <img
+            id="studentPhotoPreview"
+            src="images/default-avatar.png"
+            alt="Student photo preview"
+        >
+    </div>
+
+    <input
+        type="file"
+        id="studentPhoto"
+        accept="image/png, image/jpeg, image/webp"
+    >
+
+    <small>Upload JPG, PNG or WebP. Maximum size: 1 MB.</small>
+
+</div>
+
+
+                            <div class="form-group">
+                                <label for="studentId">Student ID</label>
+                                <input type="text"
+                                    id="studentId"
+                                    placeholder="Automatically generated"
+                                    readonly>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text"
+                                    id="fullName"
+                                    placeholder="Enter full name"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="gender">Gender *</label>
+                                <select id="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth *</label>
+                                <input type="date"
+                                    id="dateOfBirth"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email"
+                                    id="email"
+                                    placeholder="student@example.com"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel"
+                                    id="phone"
+                                    placeholder="Enter phone number"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <input type="text"
+                                    id="address"
+                                    placeholder="Enter address">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <h3>Academic Information</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="department">Department *</label>
+
+                                <select id="department" required>
+
+                                    <option value="">Select department</option>
+
+                                    <option value="Software Engineering">
+                                        Software Engineering
+                                    </option>
+
+                                    <option value="Computer Science">
+                                        Computer Science
+                                    </option>
+
+                                    <option value="Information Technology">
+                                        Information Technology
+                                    </option>
+
+                                    <option value="Accounting">Accounting</option>
+                                    <option value="Management">Management</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="program">Program *</label>
+                                <input type="text"
+                                    id="program"
+                                    placeholder="Enter program"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="academicYear">Academic Year *</label>
+
+                                <select id="academicYear" required>
+                                    <option value="">Select year</option>
+                                    <option value="Year 1">Year 1</option>
+                                    <option value="Year 2">Year 2</option>
+                                    <option value="Year 3">Year 3</option>
+                                    <option value="Year 4">Year 4</option>
+                                    <option value="Year 5">Year 5</option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="enrollmentDate">Enrollment Date *</label>
+                                <input type="date"
+                                    id="enrollmentDate"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="studentStatus">Student Status *</label>
+
+                                <select id="studentStatus" required>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Graduated">Graduated</option>
+                                    <option value="Suspended">Suspended</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                            id="cancelStudentForm"
+                            class="secondary-button">
+
+                            Cancel
+
+                        </button>
+
+                        <button type="submit" class="primary-button">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Save Student
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+<!-- =========================================
+     STUDENT DETAILS MODAL
+========================================= -->
+
+<div class="student-details-overlay" id="studentDetailsModal" hidden>
+
+    <section class="student-details-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="studentDetailsTitle">
+
+        <header class="student-details-header">
+
+            <div>
+                <h2 id="studentDetailsTitle">Student Profile</h2>
+                <p>Complete student information</p>
+            </div>
+
+            <button type="button"
+                class="icon-button"
+                id="closeStudentDetails"
+                aria-label="Close student profile">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </header>
+
+        <!-- Student profile heading -->
+
+        <div class="student-profile-heading">
+
+            <img
+                id="detailsStudentPhoto"
+                src="images/default-avatar.png"
+                alt="Student photo"
+            >
+
+            <div>
+                <h3 id="detailsStudentName">Student Name</h3>
+                <p id="detailsStudentId">STU-0000</p>
+                <span id="detailsStudentStatus">Active</span>
+            </div>
+
+        </div>
+
+        <!-- Personal information -->
+
+        <div class="student-details-section">
+
+            <h3>
+                <i class="fa-solid fa-user"></i>
+                Personal Information
+            </h3>
+
+            <div class="student-details-grid">
+
+                <div class="student-detail-item">
+                    <span>Gender</span>
+                    <strong id="detailsGender">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Date of Birth</span>
+                    <strong id="detailsDateOfBirth">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Email Address</span>
+                    <strong id="detailsEmail">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Phone Number</span>
+                    <strong id="detailsPhone">-</strong>
+                </div>
+
+                <div class="student-detail-item full-width">
+                    <span>Address</span>
+                    <strong id="detailsAddress">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Academic information -->
+
+        <div class="student-details-section">
+
+            <h3>
+                <i class="fa-solid fa-graduation-cap"></i>
+                Academic Information
+            </h3>
+
+            <div class="student-details-grid">
+
+                <div class="student-detail-item">
+                    <span>Department</span>
+                    <strong id="detailsDepartment">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Program</span>
+                    <strong id="detailsProgram">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Academic Year</span>
+                    <strong id="detailsAcademicYear">-</strong>
+                </div>
+
+                <div class="student-detail-item">
+                    <span>Enrollment Date</span>
+                    <strong id="detailsEnrollmentDate">-</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="student-details-footer">
+
+            <button type="button"
+                class="btn btn-secondary"
+                id="closeStudentDetailsFooter">
+                Close
+            </button>
+
+        </footer>
+
+    </section>
+
+</div>
+
+
+        <!-- ================= TOAST NOTIFICATIONS ================= -->
+
+        <div id="toastContainer"
+            class="toast-container"
+            aria-live="polite"
+            aria-atomic="true">
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <p>&copy; 2026 EduManage Student Management System.</p>
+            <p>All rights reserved.</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
